@@ -10,7 +10,7 @@
   var els = {
     addr: $("addr"), copy: $("btn-copy"), domain: $("domain"), random: $("btn-random"),
     prefix: $("prefix"), prefixSuffix: $("prefix-suffix"), custom: $("btn-custom"),
-    refresh: $("btn-refresh"), clear: $("btn-clear"), inbox: $("inbox"), empty: $("empty"),
+    refresh: $("btn-refresh"), refreshInbox: $("btn-refresh-inbox"), clear: $("btn-clear"), inbox: $("inbox"), empty: $("empty"),
     count: $("count"), status: $("status"), notice: $("notice"), toast: $("toast"),
     sidebar: $("sidebar"), sidebarToggle: $("sidebar-toggle"), tsBox: $("ts-box"), tsWidget: $("ts-widget"),
     theme: $("theme-toggle"),
@@ -267,6 +267,7 @@
   function loadInbox(manual) {
     if (!state.address || state.loading) return Promise.resolve();
     state.loading = true;
+    if (els.refreshInbox) { els.refreshInbox.disabled = true; els.refreshInbox.classList.add("spinning"); }
     if (manual) setStatus("正在刷新…");
     var addr = state.address;
     return api("GET", mailboxPath(addr) + "?limit=" + CFG.maxPerAddress)
@@ -286,7 +287,10 @@
         }
       })
       .catch(function (e) { setStatus("刷新失败：" + e.message, true); })
-      .then(function () { state.loading = false; });
+      .then(function () {
+        state.loading = false;
+        if (els.refreshInbox) { els.refreshInbox.disabled = false; els.refreshInbox.classList.remove("spinning"); }
+      });
   }
 
   function renderInbox() {
@@ -491,6 +495,7 @@
   }
 
   els.refresh.addEventListener("click", function () { loadInbox(true); });
+  if (els.refreshInbox) els.refreshInbox.addEventListener("click", function () { loadInbox(true); });
   els.clear.addEventListener("click", function () {
     if (!state.address || !state.messages.length) { toast("收件箱已经是空的"); return; }
     if (!confirm("确定清空 " + state.address + " 的全部邮件？")) return;

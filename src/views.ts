@@ -20,7 +20,7 @@ const THEME_BOOT = `(function(){try{var p=localStorage.getItem('tm-theme');if(p=
 const FAVICON =
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#16a34a"/><path d="M6 10h20v13H6z" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 10l10 8 10-8" fill="none" stroke="#fff" stroke-width="2"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#2e5c3e"/><path d="M6 10h20v13H6z" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 10l10 8 10-8" fill="none" stroke="#fff" stroke-width="2"/></svg>`,
   );
 
 function backgroundLayer(bg: PublicConfig["background"]): string {
@@ -93,7 +93,7 @@ ${backgroundLayer(cfg.background)}
 <div class="shell">
   <header class="site-header panel">
     <div class="brand">
-      <h1 class="site-name">${name}</h1>
+      <h1 class="site-name"><span class="brand-mark" aria-hidden="true">✳</span>${name}</h1>
       ${sub ? `<p class="site-subtitle">${sub}</p>` : ""}
     </div>
     <button id="theme-toggle" class="btn btn-icon" type="button" title="主题：跟随系统" aria-label="切换主题">◐</button>
@@ -128,7 +128,10 @@ ${backgroundLayer(cfg.background)}
     <main class="main panel">
       <div class="main-head">
         <h2>收件箱 <span id="count" class="count">0</span></h2>
-        <span id="status" class="status">准备中…</span>
+        <div class="main-head-right">
+          <span id="status" class="status">准备中…</span>
+          <button id="btn-refresh-inbox" class="btn btn-sm btn-refresh" type="button" title="立即刷新收件箱"><span class="refresh-icon" aria-hidden="true">↻</span>刷新</button>
+        </div>
       </div>
       <div id="notice" class="notice" hidden></div>
       <ul id="inbox" class="inbox"></ul>
