@@ -49,13 +49,24 @@ tmail/
 
 ---
 
-## 部署步骤
+## 手动部署（Wrangler）
 
-### 1. 安装依赖
+### 前置条件
+
+- 一个 Cloudflare 账号，免费计划即可（Workers + D1 + Email Routing 都在免费额度内）
+- 至少一个已经托管在该 Cloudflare 账号上的域名，用来收信（例如 `example.com`，收信地址就是 `xxx@example.com`）
+- 本机装有 Node.js 18 或更高版本
+
+### 1. 克隆仓库并安装依赖
 
 ```bash
+git clone https://github.com/qianyidd/tmail.git
+cd tmail
 npm install
+npx wrangler login
 ```
+
+`wrangler login` 会打开浏览器让你授权登录 Cloudflare 账号，按页面提示完成即可。
 
 ### 2. 创建 D1 数据库并初始化表结构
 
@@ -63,7 +74,7 @@ npm install
 npx wrangler d1 create tmail
 ```
 
-复制命令输出的 `database_id`，把 `wrangler.toml.example` 复制为 `wrangler.toml`，将 `REPLACE_WITH_YOUR_D1_DATABASE_ID` 替换为实际 ID：
+复制命令输出的 `database_id`，把 `wrangler.toml.example` 复制为 `wrangler.toml`，将 `REPLACE_WITH_YOUR_D1_DATABASE_ID` 替换为实际 ID（Windows PowerShell 用 `Copy-Item wrangler.toml.example wrangler.toml`）：
 
 ```bash
 cp wrangler.toml.example wrangler.toml
@@ -75,12 +86,20 @@ cp wrangler.toml.example wrangler.toml
 npm run db:init:remote
 ```
 
-### 3. 设置管理员初始密码与会话密钥（Secrets）
-
-管理员密码、会话签名密钥、Turnstile Secret 全部走 Cloudflare Worker Secrets，不要写进 `wrangler.toml`：
+### 3. 部署 Worker
 
 ```bash
-# 1) 设置管理员密码（至少 8 位）
+npm run deploy
+```
+
+部署成功后会输出一个 `https://tmail.<你的子域>.workers.dev` 地址，先打开确认页面能出来。此时还没有管理员密码，后台会提示未配置，下一步设置。
+
+### 4. 设置管理员密码与会话密钥（Secrets）
+
+管理员密码、会话签名密钥、Turnstile Secret 全部走 Cloudflare Worker Secrets，不要写进 `wrangler.toml`，也不要提交到 Git：
+
+```bash
+# 1) 设置管理员密码（至少 8 位，登录 /admin 用）
 npx wrangler secret put ADMIN_PASSWORD
 
 # 2) 设置会话签名密钥（至少 32 位随机字符，可用下面命令生成一段随机十六进制）
@@ -90,17 +109,32 @@ npx wrangler secret put SESSION_SECRET
 
 > 修改 `ADMIN_PASSWORD` 后，旧的管理员会话会自动失效。
 
-### 4. 部署 Worker
-
-```bash
-npm run deploy
-```
-
 ### 5. 登录后台添加域名
 
-1. 手动在浏览器访问 `https://你的域名/admin`（前台页面没有任何入口链接）。
+1. 手动在浏览器访问 `https://tmail.<你的子域>.workers.dev/admin`（前台页面没有任何入口链接）。
 2. 输入刚设置的 `ADMIN_PASSWORD` 登录。
 3. 在「域名管理」中添加你的收信域名（可添加多个并设置默认域名）。
+4. 顺便在后台把网站名、自定义前缀开关、背景图等按需改好，保存后立即生效，不用重新部署。
+
+### 6. 绑定自己的域名（可选）
+
+想用自己的域名打开网站（例如 `https://tmail.example.com`），在 Cloudflare 控制台进入 **Workers 和 Pages → tmail → 设置 → 域和路由 → 添加 → 自定义域**，填入域名保存即可，证书会自动签发。只用 workers.dev 地址也能正常收信，这一步可以跳过。
+
+### 7. 配置 Email Routing 收信（必做）
+
+部署完还不能收信，必须按下一节给每个收信域名开启 Email Routing 并把 Catch-all 指向本 Worker。
+
+### 8. 验证
+
+1. 打开网站，生成一个地址。
+2. 用任意邮箱给这个地址发一封测试邮件。
+3. 回到网站，10 秒内收件箱应出现这封信；验证码类邮件还会自动提取验证码并高亮。
+
+收不到时先查：域名是否已在后台添加并启用、Email Routing 的 Catch-all 是否指向本 Worker、MX 记录是否已生效（新开 Email Routing 后 DNS 可能要等几分钟）。
+
+### 更新部署
+
+拉取新代码后重新执行 `npm install && npm run deploy` 即可。D1 里的邮件、设置和背景图不会被覆盖；如果新版本改了 `schema.sql`，再执行一次 `npm run db:init:remote`（建表语句带 `IF NOT EXISTS`，可重复执行）。
 
 ---
 
