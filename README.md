@@ -50,6 +50,20 @@ tmail/
 
 ---
 
+## 变量与绑定列表
+
+部署时需要配置的全部变量和绑定就下面这些，没有其他隐藏配置。网站名、副标题、域名、自定义前缀开关、背景图、保留时长等都在后台 `/admin` 里改，存在 D1 里，不用加环境变量。
+
+| 名称 | 类型 | 必填 / 可选 | 说明 | 在哪里设置 |
+| --- | --- | --- | --- | --- |
+| `DB` | D1 数据库绑定 | **必填** | 邮件、设置、域名、背景图全存这里；变量名必须大写 `DB`，一字不差 | `wrangler.toml` 的 `[[d1_databases]]`，或控制台 **设置 → 绑定** |
+| `ADMIN_PASSWORD` | 机密（Secret） | **必填** | 后台 `/admin` 登录密码，至少 8 位；改了之后已登录会话自动失效 | `wrangler secret put ADMIN_PASSWORD`，或控制台 **设置 → 变量和机密** |
+| `SESSION_SECRET` | 机密（Secret） | **必填** | 后台登录会话签名密钥，至少 32 位随机字符串，不要和管理员密码相同；改了之后已登录会话自动失效 | `wrangler secret put SESSION_SECRET`，或控制台 **设置 → 变量和机密** |
+| `TURNSTILE_SECRET_KEY` | 机密（Secret） | *可选* | 开启 Turnstile 人机验证时才需要，填 Turnstile 小部件的 Secret Key；不填则人机验证不生效、不会把访客锁在外面。Site Key 不用加变量，在后台设置里填 | `wrangler secret put TURNSTILE_SECRET_KEY`，或控制台 **设置 → 变量和机密** |
+| Cron 触发器 `*/30 * * * *` | 定时触发器 | *可选（推荐）* | 每 30 分钟清理过期邮件和限流记录；不加也能用，只是过期邮件要等下次清理才真正删除 | `wrangler.toml` 的 `[triggers]`，或控制台 **设置 → 触发器 → Cron 触发器** |
+
+---
+
 ## 手动部署（Wrangler）
 
 ### 前置条件
