@@ -1,0 +1,48 @@
+From: "Cloud Service" <notice@service.example>
+To: demo@example.com
+Subject: =?UTF-8?B?W+WuieWFqOmAmuefpV0g6YKu566x56Gu6K6k?=
+Date: Wed, 30 Dec 2026 11:05:00 +0800
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-boundary-02"
+Message-ID: <tmail-test-2@example.com>
+
+--alt-boundary-02
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+=E6=82=A8=E5=A5=BD=EF=BC=8C=E8=AF=B7=E4=BD=BF=E7=94=A8=E4=BB=A5=E4=B8=8B=E9=
+=AA=8C=E8=AF=81=E7=A0=81=E5=AE=8C=E6=88=90=E9=82=AE=E7=AE=B1=E7=A1=AE=E8=AE=
+=A4=EF=BC=9A
+
+Your verification code is: 739204
+
+=E5=A6=82=E9=9D=9E=E6=9C=AC=E4=BA=BA=E6=93=8D=E4=BD=9C=E8=AF=B7=E5=BF=BD=E7=
+=95=A5=E6=AD=A4=E9=82=AE=E4=BB=B6=E3=80=82
+
+--alt-boundary-02
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<!doctype html>
+<html>
+<head>
+  <style>
+    .card { border: 1px solid #16a34a; padding: 16px; }
+    .code { font-size: 24px; font-weight: bold; color: #16a34a; }
+  </style>
+  <script>window.__xss = true; alert("should be stripped");</script>
+</head>
+<body>
+  <div class="card">
+    <h2>安全确认</h2>
+    <p>您的邮箱验证码如下：</p>
+    <p class="code">739204</p>
+    <p>下面的远程追踪图片默认会被拦截：</p>
+    <img src="https://tracker.example/pixel.png" alt="tracker" onerror="alert(1)" />
+    <p><a href="javascript:alert(2)">危险链接（href 应被移除）</a></p>
+    <p><a href="https://example.com/verify">安全链接（新标签页打开）</a></p>
+  </div>
+</body>
+</html>
+
+--alt-boundary-02--

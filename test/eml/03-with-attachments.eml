@@ -1,0 +1,46 @@
+From: =?UTF-8?B?6LSi5Yqh6YOo?= <billing@corp.example>
+To: demo@example.com
+Subject: =?UTF-8?B?MjAyNiDlubQgMTIg5pyI6LSm5Y2V5LiO6ZmE5Lu2?=
+Date: Wed, 30 Dec 2026 11:10:00 +0800
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary-03"
+Message-ID: <tmail-test-3@example.com>
+
+--mixed-boundary-03
+Content-Type: multipart/alternative; boundary="inner-alt-03"
+
+--inner-alt-03
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+您好，
+
+本月账单明细与说明文档已作为附件发送，请查收。
+（临时邮箱仅展示附件文件名和大小，不存储也不提供下载。）
+
+--inner-alt-03
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<p>您好，</p>
+<p>本月账单明细与说明文档已作为附件发送，请查收。</p>
+<p><em>临时邮箱仅展示附件文件名和大小，不存储也不提供下载。</em></p>
+
+--inner-alt-03--
+
+--mixed-boundary-03
+Content-Type: application/pdf; name="=?UTF-8?B?MjAyNjEy6LSm5Y2VLnBkZg==?="
+Content-Disposition: attachment; filename="=?UTF-8?B?MjAyNjEy6LSm5Y2VLnBkZg==?="
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJcOkw7zDtsOfCjIgMCBvYmoKPDwvTGVuZ3RoIDQ1Pj4Kc3RyZWFtCkJUCi9GMSAx
+MiBUZgo3MiA3MjAgVGQKKFNhbXBsZSBQREYpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKJSVFT0YK
+
+--mixed-boundary-03
+Content-Type: text/plain; charset="UTF-8"; name="notes.txt"
+Content-Disposition: attachment; filename="notes.txt"
+Content-Transfer-Encoding: base64
+
+SGVsbG8gZnJvbSB0bWFpbCBhdHRhY2htZW50IHRlc3QuCg==
+
+--mixed-boundary-03--

@@ -1,0 +1,26 @@
+{
+  "name": "tmail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Receive-only temporary mailbox on Cloudflare Workers + D1 (Email Routing catch-all).",
+  "type": "module",
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "dev": "npm run build:assets && wrangler dev",
+    "deploy": "npm run build:assets && wrangler deploy",
+    "build": "npm run build:assets && wrangler deploy src/index.ts --dry-run --outdir dist --compatibility-date 2026-03-03",
+    "typecheck": "npm run build:assets && tsc --noEmit",
+    "db:init:local": "wrangler d1 execute tmail --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute tmail --remote --file=./schema.sql",
+    "test:parse": "node scripts/parse-eml.mjs test/eml",
+    "test:send": "node scripts/send-eml.mjs"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

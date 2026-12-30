@@ -1,0 +1,17 @@
+# 复制本文件为 wrangler.toml，并把 database_id 替换为实际创建的 D1 数据库 ID。
+# 本项目只绑定 D1 一个资源（无 R2、无 KV）。
+# 密码与密钥请使用 `wrangler secret put` 写入，切勿写进此文件。
+
+name = "tmail"
+main = "src/index.ts"
+# >= 2026-03-03 默认启用 workerd 的 CJK TextDecoder（支持 GBK/GB18030 中文邮件解码）
+compatibility_date = "2026-03-03"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tmail"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[triggers]
+# 每 30 分钟清理一次过期邮件和限流记录
+crons = ["*/30 * * * *"]
